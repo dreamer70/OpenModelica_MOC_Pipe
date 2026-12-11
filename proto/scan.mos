@@ -1,0 +1,8 @@
+loadModel(Modelica);
+loadFile("DelayTest.mo");
+loadFile("DelayTestSample.mo");
+simulate(DelayTest, tolerance=1e-4, outputFormat="csv", fileNamePrefix="a_tol4", simflags="-lv=LOG_STATS");
+simulate(DelayTest, tolerance=1e-6, outputFormat="csv", fileNamePrefix="a_tol6", simflags="-lv=LOG_STATS");
+simulate(DelayTest, tolerance=1e-4, outputFormat="csv", fileNamePrefix="b_tol4", simflags="-maxStepSize=0.2 -lv=LOG_STATS");
+simulate(DelayTestSample, tolerance=1e-4, outputFormat="csv", fileNamePrefix="c_tol4", simflags="-lv=LOG_STATS");
+simulate(DelayTestSample, tolerance=1e-6, outputFormat="csv", fileNamePrefix="c_tol6", simflags="-lv=LOG_STATS");

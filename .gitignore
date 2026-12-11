@@ -1,0 +1,4 @@
+# OpenModelica build/simulation outputs: keep only sources and scripts in proto/
+proto/*
+!proto/*.mo
+!proto/*.mos

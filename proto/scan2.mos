@@ -1,0 +1,5 @@
+loadModel(Modelica);
+loadFile("DelayTest.mo");
+simulate(DelayTest, stopTime=10, numberOfIntervals=10,  outputFormat="csv", fileNamePrefix="i1000");
+simulate(DelayTest, stopTime=10, numberOfIntervals=50,  outputFormat="csv", fileNamePrefix="i200");
+simulate(DelayTest, stopTime=10, numberOfIntervals=1000, outputFormat="csv", fileNamePrefix="i10");

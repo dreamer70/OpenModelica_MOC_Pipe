@@ -16,6 +16,16 @@ Surge 해석이 가능한 1D Pipe Modelica 컴포넌트 (MOC 기반, 약압축�
 2. 솔버 스텝 제어 3가지 비교: (a) 제한 없음, (b) maxStepSize 플래그, (c) sample 트릭. DASSL이 오차 추정만으로 스텝을 키워 파면을 건너뛰는지 확인.
 3. 커넥터 선택: `Modelica.Fluid` FluidPort(p, m_flow) vs 단순 (H, Q) 커넥터.
 
+## 사전 검증 결과 (OpenModelica 1.27.1, `proto/DelayTest.mo`, 2026-12-12)
+테스트: 저수지(H₀=100 m) – 무마찰 양단 delay 관(L=1000, D=0.5, K=2.2GPa, e=10mm, E=200GPa → a=1191 m/s, τ=0.839 s) – 유량 지정 밸브(0.05 s 선형 폐쇄, Q₀=0.1 m³/s).
+
+- **delay() 동작 OK**: 하류단 첨두 161.85 m = H₀ + B·Q₀ (Joukowsky 값과 일치). 반사 시점(2τ, 4τ)과 부호 반전도 이론과 일치, 수치 감쇠 없음 (무마찰 사각파 유지).
+- **솔버 스텝 vs τ**: 출력 간격 1.0 s (> τ)에서는 파형이 완전히 깨짐 (min 60 m, 이론 38 m, 파가 번지고 감쇠). 0.2 s (≈τ/4) 이하에서는 정확 (max 161.85, min 38.15). → **스텝 < τ 규칙 확인됨**.
+- **이 모델은 연속 상태가 없는 순수 대수식**이라 solver 스텝이 출력 간격(`numberOfIntervals`)을 그대로 따르고, `-maxStepSize`는 효과가 없었다 (2000 steps 동일). 밸브/펌프 등 상태가 있는 모델을 붙이면 달라질 수 있어 재확인 필요.
+- **`when sample(0, dtMax)` 트릭은 부작용 큼**: 시간 이벤트 48회에 스텝이 50,537개로 증가 (원인 미확인). 설계 노트의 "기본 채택"을 철회하고 재검토.
+- 초기화 경고: "initial conditions over specified" (Q1, H2 초기식 중복). Phase 1 본 모델에서 정리 필요.
+- `-maxStepSize`, `-initialStepSize`, `-s=` (dassl/ida/cvode/gbode/euler/rungekutta 등) 플래그 존재 확인.
+
 ## 결정 사항
 - Bulk Modulus 사용 OK (사용자 확인).
 - 방식 A(양단 delay)로 시작해 B(N-reach)로 확장. 방식 C(Clocked 이산)는 호환성 리스크로 보류.
