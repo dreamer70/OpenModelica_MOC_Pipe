@@ -1,0 +1,7 @@
+loadModel(Modelica);
+loadFile("DelayTestState.mo");
+simulate(DelayTestState, numberOfIntervals=10, outputFormat="csv", fileNamePrefix="s_i1000", simflags="-lv=LOG_STATS");
+simulate(DelayTestState, numberOfIntervals=10, outputFormat="csv", fileNamePrefix="s_i1000_max", simflags="-maxStepSize=0.2 -lv=LOG_STATS");
+simulate(DelayTestState, numberOfIntervals=10, outputFormat="csv", fileNamePrefix="s_i1000_neq", simflags="-noEquidistantTimeGrid -lv=LOG_STATS");
+simulate(DelayTestState, numberOfIntervals=10, outputFormat="csv", fileNamePrefix="s_i1000_neq_max", simflags="-noEquidistantTimeGrid -maxStepSize=0.2 -lv=LOG_STATS");
+simulate(DelayTestState, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="s_i5", simflags="-lv=LOG_STATS");
