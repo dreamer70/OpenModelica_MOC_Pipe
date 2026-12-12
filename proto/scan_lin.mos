@@ -1,0 +1,10 @@
+loadModel(Modelica);
+loadFile("DgcmPipeSL.mo");
+loadString("model LC0 = DgcmPipeSL(N=32, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.005, alpha0=1e-7, psi=1.0);");
+simulate(LC0, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="lc_0");
+loadString("model LC1 = DgcmPipeSL(N=32, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.006, alpha0=1e-7, psi=1.0);");
+simulate(LC1, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="lc_1");
+loadString("model LC2 = DgcmPipeSL(N=32, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.009, alpha0=1e-7, psi=1.0);");
+simulate(LC2, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="lc_2");
+loadString("model LC3 = DgcmPipeSL(N=32, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.01, alpha0=1e-7, psi=1.0);");
+simulate(LC3, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="lc_3");

@@ -1,0 +1,18 @@
+loadModel(Modelica);
+loadFile("DgcmPipeSL.mo");
+loadString("model LD0 = DgcmPipeSL(N=32, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.007, alpha0=1e-07, psi=1.0);");
+simulate(LD0, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="ld_0");
+loadString("model LD1 = DgcmPipeSL(N=32, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.007, alpha0=1e-06, psi=1.0);");
+simulate(LD1, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="ld_1");
+loadString("model LD2 = DgcmPipeSL(N=32, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.007, alpha0=1e-05, psi=1.0);");
+simulate(LD2, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="ld_2");
+loadString("model LD3 = DgcmPipeSL(N=32, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.007, alpha0=0.0001, psi=1.0);");
+simulate(LD3, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="ld_3");
+loadString("model LD4 = DgcmPipeSL(N=8, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.007, alpha0=1e-07, psi=1.0);");
+simulate(LD4, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="ld_4");
+loadString("model LD5 = DgcmPipeSL(N=16, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.007, alpha0=1e-07, psi=1.0);");
+simulate(LD5, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="ld_5");
+loadString("model LD6 = DgcmPipeSL(N=64, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.007, alpha0=1e-07, psi=1.0);");
+simulate(LD6, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="ld_6");
+loadString("model LD7 = DgcmPipeSL(N=128, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.007, alpha0=1e-07, psi=1.0);");
+simulate(LD7, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="ld_7");
