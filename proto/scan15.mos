@@ -1,0 +1,12 @@
+loadModel(Modelica);
+loadFile("DvcmPipeS.mo");
+loadString("model S05N10 = DvcmPipeS(N=10, psi=0.5); model S05N20 = DvcmPipeS(N=20, psi=0.5); model S05N40 = DvcmPipeS(N=40, psi=0.5); model S05N80 = DvcmPipeS(N=80, psi=0.5); model S10N10 = DvcmPipeS(N=10, psi=1.0); model S10N20 = DvcmPipeS(N=20, psi=1.0); model S10N40 = DvcmPipeS(N=40, psi=1.0); model S10N80 = DvcmPipeS(N=80, psi=1.0); ");
+simulate(S05N10, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="st_05_10");
+simulate(S05N20, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="st_05_20");
+simulate(S05N40, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="st_05_40");
+simulate(S05N80, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="st_05_80");
+simulate(S10N10, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="st_10_10");
+simulate(S10N20, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="st_10_20");
+simulate(S10N40, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="st_10_40");
+simulate(S10N80, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="st_10_80");
+getErrorString();

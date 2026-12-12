@@ -1,0 +1,16 @@
+loadModel(Modelica);
+loadFile("DgcmPipeS.mo");
+loadString("model Za7p5N10 = DgcmPipeS(N=10, alpha0=1e-7, psi=0.5); model Za7p5N20 = DgcmPipeS(N=20, alpha0=1e-7, psi=0.5); model Za7p5N40 = DgcmPipeS(N=40, alpha0=1e-7, psi=0.5); model Za7p5N80 = DgcmPipeS(N=80, alpha0=1e-7, psi=0.5); model Za7p10N10 = DgcmPipeS(N=10, alpha0=1e-7, psi=1.0); model Za7p10N20 = DgcmPipeS(N=20, alpha0=1e-7, psi=1.0); model Za7p10N40 = DgcmPipeS(N=40, alpha0=1e-7, psi=1.0); model Za7p10N80 = DgcmPipeS(N=80, alpha0=1e-7, psi=1.0); model Za5p10N10 = DgcmPipeS(N=10, alpha0=1e-5, psi=1.0); model Za5p10N20 = DgcmPipeS(N=20, alpha0=1e-5, psi=1.0); model Za5p10N40 = DgcmPipeS(N=40, alpha0=1e-5, psi=1.0); model Za5p10N80 = DgcmPipeS(N=80, alpha0=1e-5, psi=1.0); ");
+simulate(Za7p5N10, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gz_a7p5_10");
+simulate(Za7p5N20, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gz_a7p5_20");
+simulate(Za7p5N40, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gz_a7p5_40");
+simulate(Za7p5N80, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gz_a7p5_80");
+simulate(Za7p10N10, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gz_a7p10_10");
+simulate(Za7p10N20, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gz_a7p10_20");
+simulate(Za7p10N40, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gz_a7p10_40");
+simulate(Za7p10N80, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gz_a7p10_80");
+simulate(Za5p10N10, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gz_a5p10_10");
+simulate(Za5p10N20, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gz_a5p10_20");
+simulate(Za5p10N40, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gz_a5p10_40");
+simulate(Za5p10N80, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gz_a5p10_80");
+getErrorString();

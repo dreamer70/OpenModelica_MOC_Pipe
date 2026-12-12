@@ -1,0 +1,5 @@
+loadModel(Modelica);
+loadFile("DvcmPipeS.mo");
+getErrorString();
+simulate(DvcmPipeS, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="s_check", simflags="-lv=LOG_STATS");
+getErrorString();
