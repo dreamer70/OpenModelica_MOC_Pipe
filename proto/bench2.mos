@@ -1,0 +1,15 @@
+loadModel(Modelica);
+loadFile("DvcmPipeS.mo");
+loadString("
+model BV32p10 = DvcmPipeS(N=32, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.009, psi=1.0);
+model BV32p5 = DvcmPipeS(N=32, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.009, psi=0.5);
+model BV16p10 = DvcmPipeS(N=16, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.009, psi=1.0);
+model BV64p10 = DvcmPipeS(N=64, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.009, psi=1.0);
+model BV128p10 = DvcmPipeS(N=128, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.009, psi=1.0);
+");
+simulate(BV32p10, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="bv_32p10");
+simulate(BV32p5, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="bv_32p5");
+simulate(BV16p10, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="bv_16p10");
+simulate(BV64p10, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="bv_64p10");
+simulate(BV128p10, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="bv_128p10");
+getErrorString();

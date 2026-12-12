@@ -2,3 +2,8 @@
 proto/*
 !proto/*.mo
 !proto/*.mos
+
+# publisher PDFs (copyright)
+Transients.Flow/
+*.pdf
+Figure.ppt

@@ -1,0 +1,19 @@
+loadModel(Modelica);
+loadFile("DgcmPipeS.mo");
+loadString("
+model BA7 = DgcmPipeS(N=32, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.009, alpha0=1e-7, psi=1.0);
+model BA5 = DgcmPipeS(N=32, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.009, alpha0=1e-5, psi=1.0);
+model BA3 = DgcmPipeS(N=32, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.009, alpha0=1e-3, psi=1.0);
+model BA7N8 = DgcmPipeS(N=8, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.009, alpha0=1e-7, psi=1.0);
+model BA7N16 = DgcmPipeS(N=16, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.009, alpha0=1e-7, psi=1.0);
+model BA7N64 = DgcmPipeS(N=64, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.009, alpha0=1e-7, psi=1.0);
+model BA7N128 = DgcmPipeS(N=128, L=37.2, D=0.022, a=1319, f=0.0245, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.009, alpha0=1e-7, psi=1.0);
+");
+simulate(BA7, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="bm_a7");
+simulate(BA5, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="bm_a5");
+simulate(BA3, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="bm_a3");
+simulate(BA7N8, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="bm_n8");
+simulate(BA7N16, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="bm_n16");
+simulate(BA7N64, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="bm_n64");
+simulate(BA7N128, startTime=0, stopTime=1.8, numberOfIntervals=3600, outputFormat="csv", fileNamePrefix="bm_n128");
+getErrorString();
