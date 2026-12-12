@@ -1,0 +1,7 @@
+loadModel(Modelica);
+loadFile("MocGrid.mo");
+getErrorString();
+simulate(MocGrid, numberOfIntervals=10,   outputFormat="csv", fileNamePrefix="m_i1000", simflags="-lv=LOG_STATS");
+simulate(MocGrid, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="m_i5",    simflags="-lv=LOG_STATS");
+simulate(MocGrid, numberOfIntervals=10,   outputFormat="csv", fileNamePrefix="m_i1000_n40", simflags="-lv=LOG_STATS", startTime=0);
+getErrorString();

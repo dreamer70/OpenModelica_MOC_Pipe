@@ -4,8 +4,8 @@ Modelica 유동해석용 1D Pipe 컴포넌트 개발. Method of Characteristics(
 
 ## 확정된 결정
 - 유체는 밀도 일정한 약압축성 액체. 압축성과 관 탄성은 **Bulk Modulus K** 및 관 물성으로 파속 `a`에 반영한다 (완전 비압축 아님: a→∞면 wave 없음).
-- MOC는 Courant=1 구조(Δt=Δx/a)를 쓰고, Modelica의 `delay()`로 구현한다 (Phase 1은 양단 delay 모델, 이후 N-reach 확장).
-- 솔버 스텝은 모델 언어로 직접 제어 불가. 재검증 결과: `delay()` 이력은 기본 모드에서 출력 격자점에만 쌓여 `-maxStepSize`가 무효, `Interval`이 정확도를 좌우하며 파면 보존에는 스텝 ≪ τ 필요. `when sample` 트릭은 스텝 폭증으로 보류. 다음 후보: Pipe 내부 직접 이력 버퍼 (docs/PLAN.md 참조).
+- MOC는 Courant=1 구조(Δt=Δx/a). **구현은 `delay()`가 아니라 Pipe 내부 직접 이력 버퍼(`when sample(0,dt)` + `pre()` 배열)로 간다** (delay는 출력 간격 의존과 파면 번짐 때문에 기각, 비교 결과는 docs/PLAN.md). 다음: 연속 경계 + 이산 내부 노드 하이브리드.
+- 솔버 스텝은 모델 언어로 직접 제어 불가. delay() 방식은 `-maxStepSize` 무효, `Interval` 의존으로 기각. 직접 버퍼(MocGrid)는 솔버/출력 설정에 독립적임을 확인 (Interval 1.0과 0.005에서 동일 파형).
 - 개발 환경: OpenModelica 1.27.1 (`C:\Program Files\OpenModelica1.27.1-64bit\bin\omc.exe`, PATH에는 없음). 프로토타입은 `proto/`.
 - `a`는 K와 관 물성으로 계산하되 사용자가 직접 override할 수 있게 한다 (공기 혼입 민감도 때문).
 
