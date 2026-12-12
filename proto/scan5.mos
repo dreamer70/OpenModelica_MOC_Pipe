@@ -1,0 +1,10 @@
+loadModel(Modelica);
+loadFile("HybridPipe.mo");
+loadFile("DelayRef.mo");
+getErrorString();
+simulate(HybridPipe, numberOfIntervals=10,   outputFormat="csv", fileNamePrefix="h_i1000", simflags="-lv=LOG_STATS");
+simulate(HybridPipe, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="h_i5",    simflags="-lv=LOG_STATS");
+simulate(HybridPipe, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="ho_i5",   simflags="-lv=LOG_STATS -override=orifice=true");
+simulate(DelayRef,   numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="r_i5",    simflags="-lv=LOG_STATS");
+simulate(DelayRef,   numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="ro_i5",   simflags="-lv=LOG_STATS -override=orifice=true");
+getErrorString();
