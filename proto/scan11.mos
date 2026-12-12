@@ -1,0 +1,16 @@
+loadModel(Modelica);
+loadFile("DgcmPipe.mo");
+loadString("model G1e8N10 = DgcmPipe(N=10, alpha0=1e-8); model G1e8N20 = DgcmPipe(N=20, alpha0=1e-8); model G1e8N40 = DgcmPipe(N=40, alpha0=1e-8); model G1e8N80 = DgcmPipe(N=80, alpha0=1e-8); model G1e7N10 = DgcmPipe(N=10, alpha0=1e-7); model G1e7N20 = DgcmPipe(N=20, alpha0=1e-7); model G1e7N40 = DgcmPipe(N=40, alpha0=1e-7); model G1e7N80 = DgcmPipe(N=80, alpha0=1e-7); model G1e6N10 = DgcmPipe(N=10, alpha0=1e-6); model G1e6N20 = DgcmPipe(N=20, alpha0=1e-6); model G1e6N40 = DgcmPipe(N=40, alpha0=1e-6); model G1e6N80 = DgcmPipe(N=80, alpha0=1e-6); ");
+simulate(G1e8N10, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gs_1e8_10");
+simulate(G1e8N20, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gs_1e8_20");
+simulate(G1e8N40, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gs_1e8_40");
+simulate(G1e8N80, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gs_1e8_80");
+simulate(G1e7N10, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gs_1e7_10");
+simulate(G1e7N20, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gs_1e7_20");
+simulate(G1e7N40, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gs_1e7_40");
+simulate(G1e7N80, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gs_1e7_80");
+simulate(G1e6N10, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gs_1e6_10");
+simulate(G1e6N20, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gs_1e6_20");
+simulate(G1e6N40, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gs_1e6_40");
+simulate(G1e6N80, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gs_1e6_80");
+getErrorString();

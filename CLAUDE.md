@@ -7,7 +7,7 @@ Modelica 유동해석용 1D Pipe 컴포넌트 개발. Method of Characteristics(
 - MOC는 Courant=1 구조(Δt=Δx/a). **구현은 `delay()`가 아니라 Pipe 내부 직접 이력 버퍼(`when sample(0,dt)` + `pre()` 배열)로 간다** (delay는 출력 간격 의존과 파면 번짐 때문에 기각, 비교 결과는 docs/PLAN.md). 다음: 연속 경계 + 이산 내부 노드 하이브리드.
 - 솔버 스텝은 모델 언어로 직접 제어 불가. delay() 방식은 `-maxStepSize` 무효, `Interval` 의존으로 기각. 직접 버퍼(MocGrid)는 솔버/출력 설정에 독립적임을 확인 (Interval 1.0과 0.005에서 동일 파형).
 - 개발 환경: OpenModelica 1.27.1 (`C:\Program Files\OpenModelica1.27.1-64bit\bin\omc.exe`, PATH에는 없음). 프로토타입은 `proto/`.
-- Cavitation은 DVCM(Wylie)으로 구현 (proto/DvcmPipe.mo). 첫 공동 사건은 N에 수렴·해석해와 일치하나 후반 스파이크는 N 증가 시 커짐 → DGCM/비정상 마찰 검토 필요 (docs/PLAN.md).
+- Cavitation: DVCM(proto/DvcmPipe.mo)은 첫 공동 사건만 N 수렴·해석해 일치, 후반 스파이크는 N 증가 시 비수렴. DGCM(proto/DgcmPipe.mo)은 ψ=1.0 + 자유기체 α0≳1e-5에서만 N 수렴 (α0는 보정 파라미터). 기본값 후보: ψ=1.0, α0=1e-5. 실험 기준 비교는 미완 (docs/PLAN.md).
 - `a`는 K와 관 물성으로 계산하되 사용자가 직접 override할 수 있게 한다 (공기 혼입 민감도 때문).
 
 ## 문서

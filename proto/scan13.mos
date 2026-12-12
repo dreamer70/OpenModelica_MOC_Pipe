@@ -1,0 +1,12 @@
+loadModel(Modelica);
+loadFile("DgcmPipe.mo");
+loadString("model Yp1a6N10 = DgcmPipe(N=10, alpha0=1e-6, psi=1.0); model Yp1a6N20 = DgcmPipe(N=20, alpha0=1e-6, psi=1.0); model Yp1a6N40 = DgcmPipe(N=40, alpha0=1e-6, psi=1.0); model Yp1a6N80 = DgcmPipe(N=80, alpha0=1e-6, psi=1.0); model Yp1a4N10 = DgcmPipe(N=10, alpha0=1e-4, psi=1.0); model Yp1a4N20 = DgcmPipe(N=20, alpha0=1e-4, psi=1.0); model Yp1a4N40 = DgcmPipe(N=40, alpha0=1e-4, psi=1.0); model Yp1a4N80 = DgcmPipe(N=80, alpha0=1e-4, psi=1.0); ");
+simulate(Yp1a6N10, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gy_p1a6_10");
+simulate(Yp1a6N20, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gy_p1a6_20");
+simulate(Yp1a6N40, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gy_p1a6_40");
+simulate(Yp1a6N80, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gy_p1a6_80");
+simulate(Yp1a4N10, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gy_p1a4_10");
+simulate(Yp1a4N20, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gy_p1a4_20");
+simulate(Yp1a4N40, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gy_p1a4_40");
+simulate(Yp1a4N80, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="gy_p1a4_80");
+getErrorString();
