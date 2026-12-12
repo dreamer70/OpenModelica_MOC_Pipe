@@ -1,0 +1,12 @@
+loadModel(Modelica);
+loadFile("DvcmPipe.mo");
+loadString("model F002N10 = DvcmPipe(N=10, f=0.02); model F002N20 = DvcmPipe(N=20, f=0.02); model F002N40 = DvcmPipe(N=40, f=0.02); model F002N80 = DvcmPipe(N=80, f=0.02); model F005N10 = DvcmPipe(N=10, f=0.05); model F005N20 = DvcmPipe(N=20, f=0.05); model F005N40 = DvcmPipe(N=40, f=0.05); model F005N80 = DvcmPipe(N=80, f=0.05); ");
+simulate(F002N10, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="fs_002_10");
+simulate(F002N20, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="fs_002_20");
+simulate(F002N40, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="fs_002_40");
+simulate(F002N80, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="fs_002_80");
+simulate(F005N10, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="fs_005_10");
+simulate(F005N20, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="fs_005_20");
+simulate(F005N40, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="fs_005_40");
+simulate(F005N80, numberOfIntervals=2000, outputFormat="csv", fileNamePrefix="fs_005_80");
+getErrorString();
