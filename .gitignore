@@ -7,3 +7,7 @@ proto/*
 Transients.Flow/
 *.pdf
 Figure.ppt
+!proto/stab/
+proto/stab/*
+!proto/stab/.gitignore
+!proto/stab/*.py

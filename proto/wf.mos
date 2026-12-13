@@ -1,0 +1,6 @@
+loadModel(Modelica);
+loadFile("DgcmPipeSE.mo");
+loadString("model W0 = DgcmPipeSE(L=37.2, D=0.022, a=1319, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.009, psi=1.0, N=32, f=0.0245, pw=1, dz=2.03, alpha0=1e-06, kOverride=0);");
+simulate(W0, startTime=0, stopTime=3.0, numberOfIntervals=6000, outputFormat="csv", fileNamePrefix="w0");
+loadString("model W1 = DgcmPipeSE(L=37.2, D=0.022, a=1319, H0=22, Q0=0.3*Modelica.Constants.pi*0.022^2/4, Tv=0.009, psi=1.0, N=32, f=0.0245, pw=1, dz=2.03, alpha0=1e-06, kOverride=-1);");
+simulate(W1, startTime=0, stopTime=3.0, numberOfIntervals=6000, outputFormat="csv", fileNamePrefix="w1");

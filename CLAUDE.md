@@ -10,6 +10,10 @@ Modelica 유동해석용 1D Pipe 컴포넌트 개발. Method of Characteristics(
 - Cavitation: DVCM(proto/DvcmPipe.mo)은 첫 공동 사건만 N 수렴·해석해 일치, 후반 스파이크는 N 증가 시 비수렴. DGCM(proto/DgcmPipe.mo)은 ψ=1.0 + 자유기체 α0≳1e-5에서만 N 수렴 (α0는 보정 파라미터). 기본값 후보: ψ=1.0, α0=1e-5. 실험 기준 비교는 미완 (docs/PLAN.md).
 - 수렴 문제 문헌조사 결과(docs/PLAN.md): rectangular grid는 chessboard instability 위험 → **staggered grid(노드 격tick 갱신, 공동 부피 2Δt 적분)** 사용. 컴포넌트 기본은 **DGCM, ψ=1.0, α0≈1e-7** (staggered에서 ψ=0.5는 발산). 단 수렴값이 α0에 의존하므로 실험 기준 비교로 보정 필요. DVCM은 옵션.
 - `a`는 K와 관 물성으로 계산하되 사용자가 직접 override할 수 있게 한다 (공기 혼입 민감도 때문).
+- **현재 기준 모델: `proto/DgcmPipeSF.mo`** (staggered DGCM + 준정상 마찰 + 명시적 Brunone-Vítkovský, 밸브단은 기체 부피 상태). 밸브 폐쇄는 선형(지수 감쇠 금지). 안정 조건은 모델 assert로 강제: ψ∈[0.75,1], k≤0.3 및 k·N≤8, α0∈[1e-12,0.1]. 솔버는 가변 스텝 암시적(dassl/ida/cvode/gbode), 고정 스텝 euler/rk는 발산. 점검 도구는 `proto/stab/`, 결과는 docs/PLAN.md. 앞의 DvcmPipe/DgcmPipe 항목은 이력이다.
+- **컴포넌트: 루트의 `MOCPipe.mo`** (`MOCPipe.Pipe` + `MOCPipe.Examples`). 커넥터는 `Modelica.Fluid` FluidPort. 증기압은 `p_vapour`(기본 1000 Pa = 0.01 bar 절대압, 추후 변경 가능하게). 수치부를 고치면 `proto/DgcmPipeSF.mo`와의 회귀(93.750 m)를 확인한다.
+- N 홀짝 차이는 작은 N에서만 큼 → 코멘트만 남김 (기본 N=40).
+- 우선순위 (2026-12-13 사용자): 수치 모델의 안정성·타당성 먼저, 실험값 일치(상수 보정)는 나중.
 
 ## 문서
 - 진행 계획과 미결 사항: @docs/PLAN.md
